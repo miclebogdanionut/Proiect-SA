@@ -1,0 +1,106 @@
+
+Dimensiunea vectorului: 1000
+
+Elemente aleatorii:
+Selection Sort, durata: 0.001 secunde
+Inserion Sort, durata: 0.000 secunde
+Bubble Sort, durata: 0.001 secunde
+Merge Sort, durata: 0.001 secunde
+
+Elemente ordonate crescator:
+Selection Sort, durata: 0.002 secunde
+Inserion Sort, durata: 0.000 secunde
+Bubble Sort, durata: 0.001 secunde
+Merge Sort, durata: 0.000 secunde
+
+Elemente ordonate descrescator:
+Selection Sort, durata: 0.002 secunde
+Inserion Sort, durata: 0.002 secunde
+Bubble Sort, durata: 0.002 secunde
+Merge Sort, durata: 0.000 secunde
+
+-----------------------------------------------
+Dimensiunea vectorului: 2000
+
+Elemente aleatorii:
+Selection Sort, durata: 0.004 secunde
+Inserion Sort, durata: 0.003 secunde
+Bubble Sort, durata: 0.006 secunde
+Merge Sort, durata: 0.001 secunde
+
+Elemente ordonate crescator:
+Selection Sort, durata: 0.005 secunde
+Inserion Sort, durata: 0.000 secunde
+Bubble Sort, durata: 0.005 secunde
+Merge Sort, durata: 0.001 secunde
+
+Elemente ordonate descrescator:
+Selection Sort, durata: 0.004 secunde
+Inserion Sort, durata: 0.005 secunde
+Bubble Sort, durata: 0.008 secunde
+Merge Sort, durata: 0.001 secunde
+
+-----------------------------------------------
+Dimensiunea vectorului: 10000
+
+Elemente aleatorii:
+Selection Sort, durata: 0.131 secunde
+Inserion Sort, durata: 0.064 secunde
+Bubble Sort, durata: 0.174 secunde
+Merge Sort, durata: 0.004 secunde
+
+Elemente ordonate crescator:
+Selection Sort, durata: 0.127 secunde
+Inserion Sort, durata: 0.000 secunde
+Bubble Sort, durata: 0.131 secunde
+Merge Sort, durata: 0.002 secunde
+
+Elemente ordonate descrescator:
+Selection Sort, durata: 0.117 secunde
+Inserion Sort, durata: 0.125 secunde
+Bubble Sort, durata: 0.199 secunde
+Merge Sort, durata: 0.003 secunde
+
+-----------------------------------------------
+Dimensiunea vectorului: 50000
+
+Elemente aleatorii:
+Selection Sort, durata: 3.274 secunde
+Inserion Sort, durata: 1.630 secunde
+Bubble Sort, durata: 7.593 secunde
+Merge Sort, durata: 0.019 secunde
+
+Elemente ordonate crescator:
+Selection Sort, durata: 3.387 secunde
+Inserion Sort, durata: 0.000 secunde
+Bubble Sort, durata: 3.381 secunde
+Merge Sort, durata: 0.011 secunde
+
+Elemente ordonate descrescator:
+Selection Sort, durata: 3.031 secunde
+Inserion Sort, durata: 3.352 secunde
+Bubble Sort, durata: 5.377 secunde
+Merge Sort, durata: 0.012 secunde
+
+-----------------------------------------------
+Dimensiunea vectorului: 100000
+
+Elemente aleatorii:
+Selection Sort, durata: 13.429 secunde
+Inserion Sort, durata: 6.767 secunde
+Bubble Sort, durata: 33.673 secunde
+Merge Sort, durata: 0.035 secunde
+
+Elemente ordonate crescator:
+Selection Sort, durata: 13.894 secunde
+Inserion Sort, durata: 0.001 secunde
+Bubble Sort, durata: 14.005 secunde
+Merge Sort, durata: 0.025 secunde
+
+Elemente ordonate descrescator:
+Selection Sort, durata: 12.466 secunde
+Inserion Sort, durata: 13.908 secunde
+Bubble Sort, durata: 22.704 secunde
+Merge Sort, durata: 0.022 secunde
+
+-----------------------------------------------
