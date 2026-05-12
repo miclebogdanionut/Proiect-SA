@@ -2,12 +2,20 @@
 #include <stdlib.h>
 #include <time.h>
 
-void printv(int n,int v[])
+void printv(int n,int v[],FILE *g)
+{
+    int i;
+    for(i=0;i<n;i++)
+        fprintf(g,"%d ",v[i]);
+    fprintf(g,"\n\n");
+}
+
+void printvv(int n,int v[])
 {
     int i;
     for(i=0;i<n;i++)
         printf("%d ",v[i]);
-    printf("\n");
+    printf("\n\n");
 }
 
 void random(int n,int v[])
@@ -140,7 +148,43 @@ void ms(int n,int v[])
     mergesort(v,0,n-1);
 }
 
-void timer(void (*func)(int,int*),int n,int v[],FILE *f)
+int partition(int v[],int low,int high)
+{
+    int pivot=v[high];
+    int i=low-1;
+    int j,aux;
+    for(j=low;j<high;j++)
+    {
+        if(v[j]<pivot)
+        {
+            i++;
+            aux=v[i];
+            v[i]=v[j];
+            v[j]=aux;
+        }
+    }
+    aux=v[i+1];
+    v[i+1]=v[high];
+    v[high]=aux;
+    return i+1;
+}
+
+void quicksort(int v[],int low,int high)
+{
+    if(low<high)
+    {
+        int pi=partition(v,low,high);
+        quicksort(v,low,pi-1);
+        quicksort(v,pi+1,high);
+    }
+}
+
+void qs(int n,int v[])
+{
+    quicksort(v,0,n-1);
+}
+
+void timer(void (*func)(int,int*),int n,int v[],FILE *f,FILE *g)
 {
     int *copy=(int*)malloc(n*sizeof(int));
     int i;
@@ -152,62 +196,107 @@ void timer(void (*func)(int,int*),int n,int v[],FILE *f)
     double dur;
     dur=(double)(end-start)/CLOCKS_PER_SEC;
     fprintf(f,"durata: %.3f secunde\n",dur);
-    //printv(n,copy);
+    printv(n,copy,g);
     free(copy);
 }
 
 int main()
 {
     FILE *f=fopen("rezultate.txt","a");
+    FILE *g=fopen("input.txt","a");
+
     int n;
     scanf("%d",&n);
-    fprintf(f,"Dimensiunea vectorului: %d\n\n",n);
+    fprintf(f,"\nDimensiunea vectorului: %d\n\n",n);
+    fprintf(g,"\nDimensiunea vectorului: %d\n\n",n);
+
 
     int *v;
     v=(int*)malloc(n*sizeof(int));
+
     random(n,v);
+
+    //printvv(n,v);
+    printv(n,v,g);
+
     fprintf(f,"Elemente aleatorii:\n");
     fprintf(f,"Selection Sort, ");
-    timer(selection,n,v,f);
+    timer(selection,n,v,f,g);
     fprintf(f,"Inserion Sort, ");
-    timer(insertion,n,v,f);
+    timer(insertion,n,v,f,g);
     fprintf(f,"Bubble Sort, ");
-    timer(bubble,n,v,f);
+    timer(bubble,n,v,f,g);
     fprintf(f,"Merge Sort, ");
-    timer(ms,n,v,f);
+    timer(ms,n,v,f,g);
+    if(n<=40000)
+    {
+        fprintf(f,"Quick Sort, ");
+        timer(qs,n,v,f,g);
+        fprintf(f,"\n");
+    }
     fprintf(f,"\n");
+    //printv(n,v,g);
+
 
     int *v1;
     v1=(int*)malloc(n*sizeof(int));
+
     ordonate(n,v1);
+
+    //printvv(n,v1);
+    printv(n,v1,g);
+
     fprintf(f,"Elemente ordonate crescator:\n");
     fprintf(f,"Selection Sort, ");
-    timer(selection,n,v1,f);
+    timer(selection,n,v1,f,g);
     fprintf(f,"Inserion Sort, ");
-    timer(insertion,n,v1,f);
+    timer(insertion,n,v1,f,g);
     fprintf(f,"Bubble Sort, ");
-    timer(bubble,n,v1,f);
+    timer(bubble,n,v1,f,g);
     fprintf(f,"Merge Sort, ");
-    timer(ms,n,v1,f);
+    timer(ms,n,v1,f,g);
+    if(n<=40000)
+    {
+        fprintf(f,"Quick Sort, ");
+        timer(qs,n,v1,f,g);
+        fprintf(f,"\n");
+    }
     fprintf(f,"\n");
+    //printv(n,v1,g);
+
 
     int *v2;
     v2=(int*)malloc(n*sizeof(int));
+
     inverse(n,v2);
+
+    //printvv(n,v1);
+    printv(n,v2,g);
+
     fprintf(f,"Elemente ordonate descrescator:\n");
     fprintf(f,"Selection Sort, ");
-    timer(selection,n,v2,f);
+    timer(selection,n,v2,f,g);
     fprintf(f,"Inserion Sort, ");
-    timer(insertion,n,v2,f);
+    timer(insertion,n,v2,f,g);
     fprintf(f,"Bubble Sort, ");
-    timer(bubble,n,v2,f);
+    timer(bubble,n,v2,f,g);
     fprintf(f,"Merge Sort, ");
-    timer(ms,n,v2,f);
+    timer(ms,n,v2,f,g);
+    if(n<=40000)
+    {
+        fprintf(f,"Quick Sort, ");
+        timer(qs,n,v2,f,g);
+        fprintf(f,"\n");
+    }
+    //printv(n,v2,g);
 
-    fprintf(f,"\n");
-    fprintf(f,"-----------------------------------------------\n");
+    fprintf(f,"\n-----------------------------------------------\n\n");
+    fprintf(g,"\n-----------------------------------------------\n\n");
 
     fclose(f);
+    fclose(g);
     free(v);
+    free(v1);
+    free(v2);
     return 0;
 }
